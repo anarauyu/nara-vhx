@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NARA × VHX | Nosso Dia 28</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Georgia", serif;
+      background: #12051c;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 70px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stars,
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stars::before,
+    .stars::after {
+      content: "✦  ·  ✧  ·  ✦  ·  ˚  ·  ✧  ·  ✦";
+      position: absolute;
+      width: 100%;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 25px;
+      line-height: 3;
+      letter-spacing: 25px;
+      animation: starsMove 10s linear infinite;
+    }
+
+    .stars::after {
+      top: 50%;
+      animation-delay: -5s;
+      opacity: 0.4;
+    }
+
+    @keyframes starsMove {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-80px);
+      }
+    }
+
+    .content {
+      width: 100%;
+      max-width: 950px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 15px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #f6b9e8;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(55px, 14vw, 130px);
+      line-height: 0.9;
+      margin-bottom: 25px;
+      color: #fff;
+      text-shadow:
+        0 0 10px #ff83dc,
+        0 0 30px #b833a8,
+        0 0 60px #742080;
+    }
+
+    h2 {
+      font-size: clamp(35px, 7vw, 70px);
+      margin-bottom: 30px;
+      color: #ffd6f5;
+    }
+
+    h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #ffbde9;
+    }
+
+    p {
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #f4e8f5;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      font-style: italic;
+      color: #f5d8ef;
+      margin-bottom: 35px;
+    }
+
+    .date {
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: #ffc8ed;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 30px;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.12);
+      color: white;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      transition: 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: rgba(255, 140, 220, 0.25);
+      box-shadow: 0 0 25px rgba(255, 117, 220, 0.5);
+    }
+
+    /* CAPA */
+
+    #inicio {
+      background:
+        radial-gradient(circle at 50% 30%, #642477 0%, transparent 35%),
+        linear-gradient(160deg, #100419, #25092f 50%, #08020d);
+    }
+
+    .scroll {
+      position: absolute;
+      bottom: 25px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #eecce9;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    /* CONTADOR */
+
+    #contador {
+      background:
+        radial-gradient(circle at 20% 20%, #542062, transparent 35%),
+        linear-gradient(135deg, #17051e, #351040);
+    }
+
+    .counter-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 40px;
+    }
+
+    .counter-item {
+      padding: 25px 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255, 191, 235, 0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .counter-number {
+      display: block;
+      font-size: 42px;
+      color: #ffc4ed;
+      font-weight: bold;
+    }
+
+    .counter-label {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #e7cde4;
+    }
+
+    /* HISTÓRIA */
+
+    #historia {
+      background:
+        linear-gradient(rgba(24, 5, 31, 0.85), rgba(24, 5, 31, 0.95)),
+        radial-gradient(circle, #792d7c, #12051c);
+    }
+
+    .story {
+      max-width: 750px;
+      margin: auto;
+      text-align: left;
+    }
+
+    .story-card {
+      padding: 30px;
+      margin: 25px 0;
+      border-left: 3px solid #ed8bd2;
+      background: rgba(255,255,255,0.05);
+      border-radius: 0 20px 20px 0;
+    }
+
+    .story-card p {
+      margin-top: 10px;
+    }
+
+    /* FOTOS */
+
+    #fotos {
+      background: #0e0315;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .photo {
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #592061, #1d0926);
+      border: 1px solid rgba(255, 190, 236, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #eac9e4;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      transition: 0.4s;
+    }
+
+    .photo:hover {
+      transform: scale(1.03) rotate(1deg);
+      box-shadow: 0 0 30px rgba(255, 107, 218, 0.35);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* CARTA */
+
+    #carta {
+      background:
+        radial-gradient(circle at 80% 20%, #722b71, transparent 30%),
+        linear-gradient(145deg, #18051e, #350d3d);
+    }
+
+    .letter {
+      max-width: 780px;
+      margin: auto;
+      padding: 45px 35px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255, 198, 239, 0.25);
+      border-radius: 25px;
+      backdrop-filter: blur(12px);
+      text-align: left;
+    }
+
+    .letter p {
+      margin-bottom: 20px;
+    }
+
+    .signature {
+      text-align: right;
+      color: #ffbde8;
+      font-size: 25px;
+      font-style: italic;
+      margin-top: 30px;
+    }
+
+    /* FINAL */
+
+    #final {
+      background:
+        radial-gradient(circle at center, #702472 0%, #25072f 45%, #08020d 100%);
+    }
+
+    .final-heart {
+      font-size: 80px;
+      animation: heartbeat 1.5s infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .final-text {
+      font-size: 21px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #08020d;
+      color: #bca2b9;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    /* PLAYER */
+
+    .music-player {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+    }
+
+    .music-button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(70, 20, 75, 0.75);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    audio {
+      display: none;
+    }
+
+    /* RESPONSIVO */
+
+    @media (max-width: 700px) {
+      section {
+        padding: 60px 18px;
+      }
+
+      .counter-box {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .letter {
+        padding: 30px 22px;
+      }
+
+      .story-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    ============================================
+    MÚSICA
+    ============================================
+
+    Coloque seu arquivo de música na mesma pasta deste HTML
+    e renomeie para:
+
+    until-i-found-you.mp3
+
+    Depois, o botão de música poderá controlar o áudio.
+
+    Use somente um arquivo de áudio que você tenha direito
+    de utilizar.
+  -->
+
+  <audio id="music" loop>
+    <source src="until-i-found-you.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-player">
+    <button class="music-button" id="musicButton">♫</button>
+  </div>
+
+
+  <!-- ================= INÍCIO ================= -->
+
+  <section id="inicio">
+
+    <div class="stars"></div>
+
+    <div class="content">
+
+      <div class="eyebrow">Uma história escrita por dois corações</div>
+
+      <h1>NARA<br>×<br>VHX</h1>
+
+      <p class="subtitle">
+        Você fez um site para mim...
+        agora é a minha vez de contar a nossa história.
+      </p>
+
+      <div class="date">
+        28.06.2026
+      </div>
+
+      <a href="#contador" class="btn">
+        Começar nossa história ↓
+      </a>
+
+    </div>
+
+    <div class="scroll">
+      role para baixo, amorzinho ↓
+    </div>
+
+  </section>
+
+
+  <!-- ================= CONTADOR ================= -->
+
+  <section id="contador">
+
+    <div class="content">
+
+      <div class="eyebrow">Desde aquele dia</div>
+
+      <h2>Nosso tempo juntos</h2>
+
+      <p>
+        Desde 28 de junho de 2026, cada segundo passou a fazer parte
+        da nossa história.
+      </p>
+
+      <div class="counter-box">
+
+        <div class="counter-item">
+          <span class="counter-number" id="days">0</span>
+          <span class="counter-label">Dias</span>
+        </div>
+
+        <div class="counter-item">
+          <span class="counter-number" id="hours">0</span>
+          <span class="counter-label">Horas</span>
+        </div>
+
+        <div class="counter-item">
+          <span class="counter-number" id="minutes">0</span>
+          <span class="counter-label">Minutos</span>
+        </div>
+
+        <div class="counter-item">
+          <span class="counter-number" id="seconds">0</span>
+          <span class="counter-label">Segundos</span>
+        </div>
+
+      </div>
+
+      <p style="margin-top:35px;">
+        E que venham muitos outros dias 28. ❤️
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= HISTÓRIA ================= -->
+
+  <section id="historia">
+
+    <div class="content">
+
+      <div class="eyebrow">Capítulo I</div>
+
+      <h2>Como tudo começou</h2>
+
+      <div class="story">
+
+        <div class="story-card">
+          <h3>Entre tantas pessoas...</h3>
+
+          <p>
+            Quem diria que, em meio a tantas pessoas na internet,
+            seria justamente você que encontraria um espaço tão
+            especial no meu coração?
+          </p>
+        </div>
+
+        <div class="story-card">
+          <h3>Primeiras conversas</h3>
+
+          <p>
+            Tudo começou com conversas, mensagens, chamadas e
+            momentos que, aos poucos, fizeram você se tornar
+            alguém cada vez mais importante para mim.
+          </p>
+        </div>
+
+        <div class="story-card">
+          <h3>Os nossos medos</h3>
+
+          <p>
+            Eu tive meus medos e minhas inseguranças.
+            Talvez nem sempre tenha sido fácil lidar com tudo isso.
+            Mas, mesmo com todos os meus receios, eu escolhi você.
+          </p>
+
+          <p>
+            E escolheria de novo. ❤️
+          </p>
+        </div>
+
+        <div class="story-card">
+          <h3>De longe para perto</h3>
+
+          <p>
+            Você deixou de ser apenas alguém que eu conheci pela
+            internet. Aos poucos, você se tornou alguém que mora
+            dentro do meu coração.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= FOTOS ================= -->
+
+  <section id="fotos">
+
+    <div class="content">
+
+      <div class="eyebrow">Capítulo II</div>
+
+      <h2>Nossos momentos</h2>
+
+      <p>
+        Algumas memórias de uma história que ainda está só começando.
+      </p>
+
+      <div class="gallery">
+
+        <!--
+          TROQUE OS BLOCOS ABAIXO POR SUAS FOTOS.
+
+          Exemplo:
+
+          <div class="photo">
+            <img src="foto1.jpg" alt="Nossa foto">
+          </div>
+
+          Coloque foto1.jpg na mesma pasta do index.html.
+        -->
+
+        <div class="photo">
+          <span>📸 Nossa primeira foto</span>
+        </div>
+
+        <div class="photo">
+          <span>📸 Um momento especial</span>
+        </div>
+
+        <div class="photo">
+          <span>📸 Nós dois</span>
+        </div>
+
+        <div class="photo">
+          <span>📸 Uma memória</span>
+        </div>
+
+        <div class="photo">
+          <span>📸 Nosso momento</span>
+        </div>
+
+        <div class="photo">
+          <span>📸 Para sempre</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= CARTA ================= -->
+
+  <section id="carta">
+
+    <div class="content">
+
+      <div class="eyebrow">Capítulo III</div>
+
+      <h2>Para o amor da minha vida</h2>
+
+      <div class="letter">
+
+        <p>
+          Amor, hoje completamos 1 mês de namoro e eu nem sei
+          explicar o quanto meu coração fica feliz em poder
+          dizer que você é meu. 🌎❤️
+        </p>
+
+        <p>
+          Pode parecer pouco tempo para algumas pessoas, mas,
+          para mim, esse 1 mês foi suficiente para você se tornar
+          alguém muito especial na minha vida. Cada conversa,
+          cada momento, cada risada e até mesmo os nossos
+          pequenos momentos de insegurança fizeram eu perceber
+          o quanto eu gosto de ter você comigo. 🌈😞
+        </p>
+
+        <p>
+          Eu sei que, no começo, eu tive meus medos e minhas
+          inseguranças, e talvez nem sempre tenha sido fácil lidar
+          com tudo isso, mas quero que você saiba que, mesmo com
+          todos os meus receios, eu escolhi você.
+          E escolheria de novo. ❤️
+        </p>
+
+        <p>
+          Quem diria que, em meio a tantas pessoas na internet,
+          seria justamente você que encontraria um espaço tão
+          especial no meu coração?
+        </p>
+
+        <p>
+          Tudo começou com conversas, mensagens, chamadas e
+          momentos que, aos poucos, foram fazendo você se tornar
+          alguém cada vez mais importante para mim.
+          E, quando eu percebi, já estava aqui,
+          completamente apaixonada por você. 🥺💗
+        </p>
+
+        <p>
+          Cada dia ao seu lado me mostra que o tempo, quando
+          compartilhado com sinceridade, tem o poder de tornar
+          a vida mais leve.
+        </p>
+
+        <p>
+          Sei que brigamos igual cão e gato, mas, sempre que
+          precisamos um do outro, estamos juntos.
+        </p>
+
+        <p>
+          Não sei se já te agradeci por cada momento que vivemos
+          juntos, cada risada, cada briga, cada desentendimento,
+          cada esporro e cada grudezinho que chega a sufocar
+          de tanto que a gente se AMA. 🩷
+        </p>
+
+        <p>
+          Obrigada por ter chegado na minha vida, por me fazer
+          sorrir e por ser essa pessoa tão importante para mim.
+        </p>
+
+        <p>
+          Vhxota, eu te amo tanto que não existe basicamente
+          nada nesse mundo que consiga explicar o quanto! 🫦
+        </p>
+
+        <p>
+          Agradeça à sua mãe por ter feito o amor da minha vida.
+          E, daqui pra frente, eu prometo cuidar de você,
+          construir nossa web família e, quem sabe,
+          uma família real também KKKKKKKKKKK. 🙈🫀
+        </p>
+
+        <p>
+          Acho que, se eu pudesse voltar no tempo e fosse para
+          aquela primeira vez que deu bem errado, eu voltaria
+          só para poder arrumar tudo e fazer a gente estar
+          comemorando uns 5 meses agora!!
+        </p>
+
+        <p>
+          Tava pensando aqui, né...
+          Sempre dizem que um engraçadinho e uma surtada puta
+          da vida combinam. Olhando pra gente, tive a certeza
+          de que esse mito é real!! 🤪🤬👩🏽‍❤️‍💋‍👨🏻
+        </p>
+
+        <p>
+          Sei que não consegui te superar no texto dessa vez,
+          mas, no próximo mês, o maior texto vai ser o meu!!
+        </p>
+
+        <p>
+          Feliz 1 mês de namoro, meu amor. 💗
+        </p>
+
+        <p>
+          Que esse seja apenas o primeiro de muitos.
+          Que venham muitos outros dias 28, muitas histórias,
+          muitas risadas, muitas brigas bobas e,
+          principalmente, muito amor.
+        </p>
+
+        <div class="signature">
+          Eu te amo muito, João. ❤️‍🩹🫶🏻
+          <br><br>
+          Com amor,<br>
+          Nara 💗
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= FINAL ================= -->
+
+  <section id="final">
+
+    <div class="stars"></div>
+
+    <div class="content">
+
+      <div class="final-heart">❤️</div>
+
+      <div class="eyebrow">Nosso primeiro capítulo</div>
+
+      <h2>Feliz nosso dia 28</h2>
+
+      <p class="final-text">
+        Se eu pudesse escolher novamente, entre todas as pessoas
+        desse mundo, em todos os lugares e em todos os momentos,
+        eu ainda escolheria você.
+      </p>
+
+      <p class="final-text" style="margin-top:25px;">
+        Esse é apenas o nosso primeiro mês.
+        A nossa história ainda tem muitas páginas para escrever.
+      </p>
+
+      <p class="final-text" style="margin-top:30px;">
+        E eu quero escrever todas elas ao seu lado.
+      </p>
+
+      <div class="date" style="margin-top:40px;">
+        NARA × VHX
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+    Feito com todo o amor do mundo por Nara para João. ❤️
+    <br>
+    Nosso dia 28 — 28.06.2026
+  </footer>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    /*
+      DATA DO INÍCIO DO NAMORO
+
+      28 de junho de 2026
+      Se vocês começaram em um horário específico,
+      você pode alterar para:
+
+      new Date("2026-06-28T21:30:00")
+    */
+
+    const startDate = new Date("2026-06-28T00:00:00");
+
+
+    function updateCounter() {
+
+      const now = new Date();
+
+      let difference = now - startDate;
+
+      if (difference < 0) {
+        difference = 0;
+      }
+
+      const secondsTotal = Math.floor(difference / 1000);
+
+      const days = Math.floor(secondsTotal / 86400);
+
+      const hours = Math.floor(
+        (secondsTotal % 86400) / 3600
+      );
+
+      const minutes = Math.floor(
+        (secondsTotal % 3600) / 60
+      );
+
+      const seconds =
+        secondsTotal % 60;
+
+
+      document.getElementById("days").textContent =
+        days;
+
+      document.getElementById("hours").textContent =
+        hours;
+
+      document.getElementById("minutes").textContent =
+        minutes;
+
+      document.getElementById("seconds").textContent =
+        seconds;
+    }
+
+
+    updateCounter();
+
+    setInterval(updateCounter, 1000);
+
+
+    /*
+      CONTROLE DA MÚSICA
+    */
+
+    const music =
+      document.getElementById("music");
+
+    const musicButton =
+      document.getElementById("musicButton");
+
+    let playing = false;
+
+
+    musicButton.addEventListener(
+      "click",
+      function() {
+
+        if (playing) {
+
+          music.pause();
+
+          musicButton.textContent = "♫";
+
+          playing = false;
+
+        } else {
+
+          music.play()
+            .then(() => {
+
+              musicButton.textContent = "❚❚";
+
+              playing = true;
+
+            })
+            .catch(() => {
+
+              alert(
+                "Coloque o arquivo de música chamado until-i-found-you.mp3 na mesma pasta deste site."
+              );
+
+            });
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
